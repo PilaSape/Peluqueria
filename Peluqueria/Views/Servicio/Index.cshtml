@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Peluqueria.Models.Servicio>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+@if (Model.Any())
+{
+<p>
+    <a asp-action="Create" class="btn-success">Cargar otro servicio</a>
+</p>
+    
+}
+@if (Model.Any())
+{
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TipoServicio)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TipoServicio)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+}
+else
+{
+<p class="bg-black text-danger text-capitalize">No hay turnos cargados.</p>
+<a asp-controller="Turno" asp-action="Create" class="btn btn-danger">Crea tu primer turno</a>
+}
